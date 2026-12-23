@@ -2,36 +2,40 @@ name: Build Island Survicraft (DS, 3DS, GBA)
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
 
 jobs:
   build-all:
     runs-on: ubuntu-latest
     container:
       image: devkitpro/devkitarm:latest
+
     steps:
-      - name: Checkout repositorio
+      - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Instalar herramientas 3DS (devkitARM ya incluye DS y GBA)
+      - name: Instalar herramientas de 3DS (devkitARM ya incluye DS y GBA)
         run: |
           dkp-pacman -Syu --noconfirm 3ds-dev
 
       - name: Compilar Nintendo DS (.nds)
         run: |
-          cd ds && make
+          cd ds
+          make
 
       - name: Compilar Nintendo 3DS Edition (.3dsx)
         run: |
-          cd 3ds && make
+          cd 3ds
+          make
 
       - name: Compilar Island Survival For GBA (.gba)
         run: |
-          cd gba && make
+          cd gba
+          make
 
-      - name: Subir ROMs compiladas
+      - name: Subir ROMs compiladas (Artifacts)
         uses: actions/upload-artifact@v4
         with:
           name: Island-Survicraft-ROMs
